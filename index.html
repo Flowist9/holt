@@ -15,18 +15,20 @@ input,select{background:#120709;border:1px solid #96626b;padding:0 12px}
 #play{display:flex;flex-direction:column;height:calc(100dvh - 22px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:560px}
 #seats{display:flex;justify-content:center;gap:4px;margin:0 -8px}
 .st{flex:1 1 0;max-width:84px;text-align:center;font-size:13px;line-height:1.2}.st b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;margin:7px auto 10px;font-size:18px;color:#1d0f14;box-shadow:0 0 0 3px var(--bg)}
-.st.off{opacity:.45}.st span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st small{font-size:12px;color:var(--soft);font-weight:400}
+.st.on b{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--gold)}.st.on{font-weight:700;color:var(--gold)}.st.off{opacity:.45}.st span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st small{font-size:12px;color:var(--soft);font-weight:400}
 #table{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:8px 0 0;padding:10px 12px;background:var(--felt);border-radius:16px;min-height:146px}
-#pileb{padding:0;background:none;width:auto;min-height:0;justify-self:end;font-size:13px;line-height:1.25;color:var(--soft)}#pileb:active i{transform:translateY(3px)}#pileb i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#fff;width:74px;height:104px;border-radius:6px;background:#7a3441;border:4px solid var(--gold);margin:0 auto 4px;box-shadow:3px 3px 0 #0006}
+#pileb{padding:0;background:none;width:auto;min-height:0;justify-self:end;font-size:13px;line-height:1.25;color:var(--soft)}#pileb i{display:block;width:62px;height:87px;border-radius:6px;background:#7a3441;border:4px solid var(--gold);margin:0 auto 4px;box-shadow:3px 3px 0 #0006}
 #top{padding:0;background:none;width:90px;height:126px;min-height:0;border-radius:7px}#top img{width:90px;height:126px;border-radius:7px;display:block;box-shadow:0 6px 16px #0009}#top i{display:grid;place-items:center;width:90px;height:126px;border-radius:7px;border:2px dashed #96626b;font-style:normal;font-size:13px;color:var(--soft)}
 #top img.new{animation:fly .5s cubic-bezier(.2,1.2,.4,1)}@keyframes fly{from{transform:translateY(-110px) rotate(-22deg) scale(1.5);opacity:.2}}
 #cap{font-size:14px;line-height:1.3;overflow-wrap:anywhere}#cap b{display:block;font-size:15px}
-#line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px}#info{flex:1}#line button{width:auto;min-height:44px;font-size:15px;background:none;color:var(--gold);padding:4px 6px}
-.hand{position:relative;clip-path:inset(-100vh 0 0);flex:1;min-height:210px;margin:0 -16px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-6px}
+#line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px}#line button{width:auto;min-height:44px;font-size:15px;background:none;color:var(--gold);padding:4px 6px}
+.warn{background:var(--gold);color:#241005;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-weight:600;font-size:15px}.warn button{background:#241005;color:#fff;margin-top:8px;min-height:44px}
+.hand{position:relative;overflow-x:clip;flex:1;min-height:210px;margin:0 -16px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-6px}
 .kc{position:absolute;left:50%;top:50%;border-radius:5%/3.6%;overflow:hidden;box-shadow:0 10px 26px #000a;will-change:transform;background:var(--felt)}
 .kc img{width:100%;height:100%;display:block;pointer-events:none;-webkit-touch-callout:none}.kc.go{box-shadow:0 0 0 4px var(--gold),0 14px 34px #000c}.kc::after{content:'';position:absolute;inset:0;background:#120508;opacity:var(--d,0)}
 .hint{position:relative;z-index:200;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -16px);padding:6px 0 0;min-height:48px;margin:0 0 6px;text-align:center;font-size:15px;line-height:1.35}
-.res{font-size:28px;font-weight:800;text-align:center;color:var(--gold);margin:0 0 8px;min-height:40px}#pileb:disabled i{opacity:.4}
+#act{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}#ab{flex:1 1 0;min-height:110px;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:4px 0 8px}#ab img{height:100%;max-height:400px;min-height:100px;aspect-ratio:5/7;width:auto;border-radius:12px;cursor:zoom-in;position:relative}
+.res{font-size:22px;font-weight:800;text-align:center;color:var(--gold);margin:0 0 8px;min-height:32px}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pick button{flex:1 1 30%}
 #zoom{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0406f2;overflow:hidden}#zoom::backdrop{background:none}
 #zw{position:absolute;inset:0;display:grid;place-items:center;touch-action:none}#zi{width:min(94vw,calc((100dvh - 150px)*.714));border-radius:5%/3.6%;user-select:none;-webkit-user-drag:none;will-change:transform}
 #zb{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}#zb button{width:auto;min-width:56px;font-size:20px}#zb #zx{font-size:16px;padding:0 22px}
@@ -44,15 +46,19 @@ ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
 <section id="wait" hidden><h2>Verbinde mit dem Tisch</h2><p id="wt" aria-live="polite">Einen Moment.</p><button id="wb">Abbrechen</button></section>
 <section id="play" hidden>
 <div id="seats" role="list" aria-label="Mitspieler"></div>
-<div id="table"><button id="pileb" aria-label="Karte ziehen"><i>Ziehen</i><span id="pn"></span></button><button id="top" aria-label="Oberste Karte des Ablagestapels vergrößern"></button><div id="cap" aria-live="polite"></div></div>
-<div id="line"><span id="info" aria-live="polite"></span><button id="all">Ablage</button><button id="menu">Menü</button></div>
+<div id="table"><button id="pileb"><i></i><span id="pn"></span></button><button id="top" aria-label="Oberste Karte des Ablagestapels ansehen"></button><div id="cap" aria-live="polite"></div></div>
+<div id="line"><span id="info" aria-live="polite"></span><button id="menu">Menü</button></div>
+<div id="alarm" class="warn" hidden><span id="at"></span><button id="ay">Verdorbenen Apfel legen</button></div>
+<div id="jail" class="warn" hidden>Du sitzt im Gefängnis und darfst nicht trinken.<button id="jr"></button></div>
 <div id="hbox" style="display:contents"><div class="hand" id="hand" tabindex="0" role="group" aria-label="Deine Handkarten. Pfeiltasten blättern, Eingabetaste vergrößert."></div><p class="hint" id="hint" aria-live="polite"></p><button class="go" id="out"></button></div>
+<div id="act" hidden><div id="ab"><img id="si" alt=""></div><p class="hint" id="sh"></p><p class="res" id="tr" aria-live="polite"></p><div class="pick" id="pk"></div><button id="tb" hidden style="margin-bottom:8px"></button><div class="two"><button id="undo">Zurücknehmen</button><button class="go" id="done">Fertig</button></div></div>
 </section>
 <section id="disc" hidden><h2>Ablagestapel</h2><p class="soft">Die neueste Karte liegt vorne.</p><div id="dl"></div><button class="go" id="dc" style="margin-top:14px">Zurück zum Tisch</button></section>
 <section id="more" hidden><h2>Menü</h2>
 <p id="mc"></p><button class="go" id="share">Einladungslink teilen</button><p id="sr" class="soft" aria-live="polite" style="margin-top:6px"></p>
-<button id="undo">Letzte Karte zurücknehmen</button>
+<button id="next">Weiter zum nächsten Spieler</button><p class="soft" style="margin-top:6px">Falls jemand weg ist und alle auf ihn warten.</p>
 <div class="box"><p class="res" id="dr" aria-live="polite"></p><div class="two"><button id="d6">W6 würfeln</button><button id="d20">W20 würfeln</button></div></div>
+<div class="box"><h2>So wird gespielt</h2><ol><li>Jeder hat 5 Karten auf der Hand. Reihum spielt jeder eine Karte aus, führt sie aus und zieht nach.</li><li>Schaden sind Schlücke.</li><li>Äpfel, Lasse Reden und Rohrbruch dürfen auch gelegt werden, wenn du nicht dran bist.</li><li>Bei einer legendären Karte muss jeder Verdorbene Apfel sofort raus.</li><li>Ihr spielt, solange ihr Lust habt. Zum Schluss fassen sich alle an die Nase: Der Letzte ist der Verlierer.</li></ol><p style="margin:0">Jeder darf bei einer Karte Nein sagen. Alles geht auch ohne Alkohol. Nachgeschenkt wird offen, nie heimlich.</p></div>
 <button class="go" id="close">Zurück zum Tisch</button><button id="quit" style="margin-top:10px;background:none">Tisch verlassen</button></section>
 </main>
 <dialog id="zoom" aria-label="Karte vergrößert"><div id="zw"><img id="zi" alt="" draggable="false"></div><div id="zb"><button id="zm" aria-label="Kleiner">−</button><button id="zx">Schließen</button><button id="zp" aria-label="Größer">+</button></div></dialog>
@@ -81,10 +87,11 @@ safe-buffer/index.js:
 <script>{
 /* Öffentliche Vermittler: nur Namen, Kartennummern und Spielstand laufen darüber, keine Fotos */
 const BROKER=window.HOLT_BROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const D=[{"n": "Besoffener Flo", "c": 1}, {"n": "Besoffener Hannes", "c": 1}, {"n": "Besoffener Iven", "c": 1}, {"n": "Besoffener Marius", "c": 1}, {"n": "Besoffener Simon", "c": 1}, {"n": "Hannes aka. Lasse Reden", "c": 1}, {"n": "Der Fuchs", "c": 1}, {"n": "Gaga Clemens", "c": 1}, {"n": "Die Verlängerer", "c": 1}, {"n": "Kotzen Mon", "c": 1}, {"n": "BTB Mon", "c": 1}, {"n": "Snipe!", "c": 1}, {"n": "Feminisierung", "c": 1}, {"n": "Dopplereffekt", "c": 1}, {"n": "Volltanken bitte!", "c": 1}, {"n": "Kopfbier", "c": 1}, {"n": "Rohrbruch", "c": 1}, {"n": "Lecker Milch", "c": 1}, {"n": "Camel Cup", "c": 1}, {"n": "Zug um Zug", "c": 1}, {"n": "Rickey Paulding", "c": 1}, {"n": "Der Schuh", "c": 1}, {"n": "Klopferdeckel", "c": 1}, {"n": "Gefängnis", "c": 1}, {"n": "Der Urlaubseinkauf", "c": 1}, {"n": "Kolding", "c": 1}, {"n": "Kajedeich", "c": 1}, {"n": "Goldener Apfel", "c": 5}, {"n": "Normaler Apfel", "c": 5}, {"n": "Verdorbener Apfel", "c": 5}, {"n": "Flo", "c": 1}, {"n": "Iven", "c": 1}, {"n": "Simon", "c": 1}, {"n": "Moritz", "c": 1}, {"n": "Lasse Reden", "c": 1}, {"n": "Ed Stafford", "c": 1}, {"n": "Der Geist", "c": 1}, {"n": "Malefiz", "c": 1}, {"n": "Risiko", "c": 1}, {"n": "Siedler von Catan", "c": 1}, {"n": "Busfahrer", "c": 1}, {"n": "Die Nase", "c": 1}, {"n": "Wäschesack", "c": 1}, {"n": "Dirty Harry", "c": 1}, {"n": "Netto unser Ghetto", "c": 1}, {"n": "Wohnberechtigung", "c": 1}];
-const $=i=>document.getElementById(i),A='ABCDEFGHKLMNPRSTUWXY',HAND=5,KEY='holt-live-2',id=n=>D.findIndex(c=>c.n===n),K=c=>c;
+const D=[{"n": "Besoffener Flo", "g": "Figuren", "c": 1, "h": "", "l": true, "w": 0}, {"n": "Besoffener Hannes", "g": "Figuren", "c": 1, "h": "", "l": true, "w": 0}, {"n": "Besoffener Iven", "g": "Figuren", "c": 1, "h": "", "l": true, "w": 0}, {"n": "Besoffener Marius", "g": "Figuren", "c": 1, "h": "", "l": true, "w": 0}, {"n": "Besoffener Simon", "g": "Figuren", "c": 1, "h": "", "l": true, "w": 0}, {"n": "Hannes aka. Lasse Reden", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Der Fuchs", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Gaga Clemens", "g": "Figuren", "c": 1, "h": "2 Schaden sind 2 Schlücke für einen Spieler deiner Wahl.", "l": false, "w": 0}, {"n": "Die Verlängerer", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Kotzen Mon", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "BTB Mon", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Snipe!", "g": "Zauber", "c": 1, "h": "Nehmt etwas Weiches und zielt nicht ins Gesicht.", "l": false, "w": 0}, {"n": "Feminisierung", "g": "Zauber", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Dopplereffekt", "g": "Zauber", "c": 1, "h": "Such dir eine Gegenstandskarte aus. Ihre Wirkung zählt doppelt.", "l": false, "w": 0}, {"n": "Volltanken bitte!", "g": "Zauber", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Kopfbier", "g": "Zauber", "c": 1, "h": "2 Schaden sind 2 Schlücke für einen Spieler deiner Wahl.", "l": false, "w": 0}, {"n": "Rohrbruch", "g": "Zauber", "c": 1, "h": "Aufheben: Leg sie, sobald jemand etwas verschüttet.", "l": false, "w": 0}, {"n": "Lecker Milch", "g": "Zauber", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Camel Cup", "g": "Minigames", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Zug um Zug", "g": "Minigames", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Rickey Paulding", "g": "Minigames", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Der Schuh", "g": "Gegenstände", "c": 1, "h": "Verlierer ist, wer sich zum Schluss als Letzter an die Nase fasst.", "l": false, "w": 0}, {"n": "Klopferdeckel", "g": "Gegenstände", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Gefängnis", "g": "Ereignisse", "c": 1, "h": "", "l": false, "w": 6}, {"n": "Der Urlaubseinkauf", "g": "Ereignisse", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Kolding", "g": "Locations", "c": 1, "h": "Alle stoßen an und trinken einen Schluck.", "l": false, "w": 0}, {"n": "Kajedeich", "g": "Locations", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Goldener Apfel", "g": "Äpfel", "c": 5, "h": "Reaktion: Leg ihn, wenn dich eine Karte trifft. Sie wirkt dann nicht auf dich.", "l": true, "w": 0}, {"n": "Normaler Apfel", "g": "Äpfel", "c": 5, "h": "Reaktion: Leg ihn, wenn dich eine Karte trifft. Du trinkst nur die Hälfte.", "l": false, "w": 0}, {"n": "Verdorbener Apfel", "g": "Äpfel", "c": 5, "h": "Muss raus, sobald jemand eine legendäre Karte spielt. Deren Wirkung zählt dann doppelt.", "l": false, "w": 0}, {"n": "Flo", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Iven", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Simon", "g": "Figuren", "c": 1, "h": "Wähle gleich, mit wem du die Karten tauschst.", "l": false, "w": 0}, {"n": "Moritz", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Lasse Reden", "g": "Figuren", "c": 1, "h": "Reaktion: Ignoriere eine Karte, die auf dich gespielt wird.", "l": false, "w": 0}, {"n": "Ed Stafford", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Der Geist", "g": "Figuren", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Malefiz", "g": "Minigames", "c": 1, "h": "Wähle gleich, wem du den Klotz hinlegst.", "l": false, "w": 6}, {"n": "Risiko", "g": "Minigames", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Siedler von Catan", "g": "Minigames", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Busfahrer", "g": "Minigames", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Die Nase", "g": "Minigames", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Wäschesack", "g": "Gegenstände", "c": 1, "h": "", "l": false, "w": 20}, {"n": "Dirty Harry", "g": "Gegenstände", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Netto unser Ghetto", "g": "Ereignisse", "c": 1, "h": "", "l": false, "w": 0}, {"n": "Wohnberechtigung", "g": "Ereignisse", "c": 1, "h": "", "l": false, "w": 0}];
+const $=i=>document.getElementById(i),A='ABCDEFGHKLMNPRSTUWXY',HAND=5,KEY='holt-live-1',id=n=>D.findIndex(c=>c.n===n),K=c=>c%100;
 const src=i=>BILDER[i],FARBE=['#f0bd4a','#7fc8a9','#e88f7a','#8fb7ea','#d79be0','#c9d36a','#f2a65a','#9adbe0'];
-let S=null,code='',view='start',P={},seen={},nets=[],ready=0,shownTop='';
+const REACT=new Set(['Goldener Apfel','Normaler Apfel','Verdorbener Apfel','Lasse Reden','Rohrbruch'].map(id)),ROTT=id('Verdorbener Apfel');
+let S=null,code='',view='start',timer=0,P={},seen={},nets=[],ready=0,shownTop='';
 const save=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
 const show=v=>{view=v;for(const s of ['start','wait','play','disc','more'])$(s).hidden=s!==v;scrollTo(0,0)};
 const rnd=n=>{const m=Math.floor(4294967296/n)*n,u=new Uint32Array(1);do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n};
@@ -94,12 +101,13 @@ const deck=c=>{let h=2166136261;for(const x of c){h^=x.charCodeAt(0);h=Math.imul
 const num=c=>+c[4],valid=c=>/^[A-Z]{4}[2-8]$/.test(c)&&[...c.slice(0,4)].every(x=>A.includes(x));
 
 /* ---- Verbindung: jeder Spieler veröffentlicht nur seinen eigenen Stand (gespeichert beim Vermittler) ---- */
-const base=()=>'holt-kartenspiel-8k4/'+code;
+const base=()=>'holt-kartenspiel-7q2/'+code;
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,txt=(x,n)=>typeof x==='string'?x.slice(0,n):'';
 const clean=(o,s)=>{if(!o||typeof o!=='object'||!int(o.r,1,9e15)||!txt(o.g,20)||Date.now()-o.r>864e5||o.r-Date.now()>36e5)return null;
- return{s,r:o.r,g:txt(o.g,20),j:int(o.j,1,9e15)?o.j:o.r,q:!!o.q,n:txt(o.n,12)||'Spieler',h:int(o.h,0,99)?o.h:0,
+ return{s,r:o.r,g:txt(o.g,20),j:int(o.j,1,9e15)?o.j:o.r,q:!!o.q,n:txt(o.n,12)||'Spieler',h:int(o.h,0,30)?o.h:0,lock:['jail','klotz'].includes(o.lock)?o.lock:'',T:int(o.T,0,1e6)?o.T:0,nx:int(o.nx,0,7)?o.nx:-1,
  pl:(Array.isArray(o.pl)?o.pl:[]).slice(-15).filter(p=>p&&int(p.c,0,D.length-1)&&int(p.k,1,1e9)).map(p=>({c:p.c,k:p.k})),
- say:o.say&&int(o.say.k,1,1e9)?{t:txt(o.say.t,90),k:o.say.k}:null}};
+ say:o.say&&int(o.say.k,1,1e9)?{t:txt(o.say.t,90),k:o.say.k}:null,
+ fx:(Array.isArray(o.fx)?o.fx:[]).slice(-6).filter(f=>f&&txt(f.i,30)&&int(f.to,0,7)&&['klotz','swap','back'].includes(f.y)).map(f=>({i:txt(f.i,30),to:f.to,y:f.y,h:(Array.isArray(f.h)?f.h:[]).filter(c=>int(K(c),0,D.length-1)&&c<200).slice(0,20)}))}};
 const recv=(t,b,pkt)=>{const m=t.slice(base().length+1).split('/'),s=+m[1];if(!int(s,0,7)||!t.startsWith(base()+'/'))return;const x=b.toString();
  if(m[0]==='w'){beat();return} /* jemand kommt dazu und fragt, wer da ist */
  if(m[0]==='b'){if(P[s]&&P[s].g===x){const o=on(s);seen[s]=Date.now();if(!o)table()}return}
@@ -107,9 +115,9 @@ const recv=(t,b,pkt)=>{const m=t.slice(base().length+1).split('/'),s=+m[1];if(!i
  if(S&&r.g===S.g)return;
  if(S&&s===S.seat&&!r.q){if(r.j<S.j||(r.j===S.j&&r.g<S.g))move();else push();return}
  const o=P[s];if(o&&(o.g===r.g?o.r>=r.r:!o.q&&!r.q&&o.j<r.j&&Date.now()-(seen[s]||0)<4e4))return;
- P[s]=r;if(!pkt?.retain)seen[s]=Date.now();if(S)render()};
+ P[s]=r;if(!pkt?.retain)seen[s]=Date.now();if(S)after()};
 const send=(t,m,o)=>nets.forEach(c=>{if(c.connected)c.publish(base()+t,m,o)});
-const push=()=>{if(!S)return;S.r=Math.max(S.r+1,Date.now());save();send('/p/'+S.seat,JSON.stringify({g:S.g,j:S.j,r:S.r,n:S.n,h:S.hand.length,pl:S.pl,say:S.say}),{retain:true,qos:1})};
+const push=()=>{if(!S)return;S.r=Math.max(S.r+1,Date.now());save();send('/p/'+S.seat,JSON.stringify({g:S.g,j:S.j,r:S.r,n:S.n,h:S.hand.length,lock:S.lock,T:S.T,nx:S.nx,pl:S.pl,say:S.say,fx:S.fx}),{retain:true,qos:1})};
 const beat=()=>{if(S)send('/b/'+S.seat,S.g,{})};
 const connect=()=>{hang();P={};seen={};nets=BROKER.map(u=>{const c=mqtt.connect(u,{clientId:'holt'+Array.from({length:14},()=>rnd(36).toString(36)).join(''),reconnectPeriod:2500,connectTimeout:9000,keepalive:30,clean:true});
  c.on('connect',()=>c.subscribe(base()+'/#',{qos:1},()=>{ready=ready||Date.now();c.publish(base()+'/w/0','?');if(S){push();beat()}table()}));c.on('message',recv);c.on('close',()=>table());c.on('error',()=>{});return c})};
@@ -118,32 +126,52 @@ setInterval(()=>{beat();if(view==='play')table()},7000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)nets.forEach(c=>c.connected?beat():c.reconnect())});
 
 /* ---- Tisch ---- */
-const me=()=>({s:S.seat,g:S.g,n:S.n,h:S.hand.length,pl:S.pl,say:S.say});
+const me=()=>({s:S.seat,g:S.g,n:S.n,h:S.hand.length,lock:S.lock,T:S.T,nx:S.nx,pl:S.pl,say:S.say});
 const all=()=>[me(),...Object.values(P).filter(p=>!p.q&&p.s!==S.seat)].sort((a,b)=>a.s-b.s);
 const on=s=>s===S?.seat||Date.now()-(seen[s]||0)<25000;
+const name=s=>s===S.seat?S.n:P[s]&&!P[s].q?P[s].n:'Jemand';
+const turn=()=>{const a=all();let b=null;for(const p of a)if(p.nx>=0&&(!b||p.T>b.T))b=p;const T=b?b.T:0;let s=b?b.nx:a[0].s;if(!a.some(p=>p.s===s))s=(a.find(p=>p.s>s)||a[0]).s;return{T,s}};
 const clock=()=>Math.max(S.k,...all().flatMap(p=>[...p.pl.map(x=>x.k),p.say?p.say.k:0]));
 const tickk=()=>S.k=clock()+1;
 const plays=()=>all().flatMap(p=>p.pl.map(x=>({c:x.c,k:x.k,s:p.s,n:p.n}))).sort((a,b)=>b.k-a.k||b.s-a.s);
 const say=t=>{S.say={t,k:tickk()};push()};
-const can=()=>S.hand[sel]!==undefined;
-const table=()=>{if(view!=='play'||!S)return;const a=all(),top=plays()[0],net=nets.some(c=>c.connected);
- $('seats').replaceChildren(...a.map(p=>{const d=document.createElement('div'),b=document.createElement('b'),n=document.createElement('span'),k=document.createElement('small');d.className='st'+(on(p.s)?'':' off');d.setAttribute('role','listitem');b.style.background=FARBE[p.s];b.textContent=[...p.n][0].toUpperCase();n.textContent=p.s===S.seat?'Du':p.n;k.textContent=on(p.s)?p.h+(p.h===1?' Karte':' Karten'):'weg';d.append(b,n,k);return d}));
+const mine=()=>turn().s===S.seat;
+const pass=s=>{const a=all(),t=turn();S.T=t.T+1;S.nx=(a.find(p=>p.s>s)||a[0]).s;S.sp=0};
+const can=()=>{const c=S.hand[sel];return S.cur==null&&!S.wait&&c!==undefined&&(REACT.has(K(c))||(mine()&&S.lock!=='klotz'&&!S.sp))};
+const after=()=>{ /* Neuigkeiten der anderen verarbeiten */
+ let ch=false;for(const p of Object.values(P))for(const f of p.q?[]:p.fx)if(f.to===S.seat&&!S.done.includes(f.i)){S.done.push(f.i);S.done=S.done.slice(-60);ch=true;
+  if(f.y==='klotz')S.lock='klotz';
+  if(f.y==='swap'){S.fx=[...S.fx,{i:f.i+'b',to:p.s,y:'back',h:S.hand}].slice(-6);S.hand=[...f.h];S.cur=null;S.say={t:`tauscht die Karten mit ${p.n}`,k:tickk()}}
+  if(f.y==='back'&&S.wait===f.i){S.hand=[...f.h];S.wait='';}}
+ for(const x of plays())if(x.k>S.lk&&x.s!==S.seat&&D[x.c].l&&S.hand.some(c=>K(c)===ROTT)){S.must=x.n+': '+D[x.c].n}
+ S.lk=Math.max(S.lk,clock());if(ch){fill();push()}render()};
+const table=()=>{if(view!=='play'||!S)return;const a=all(),t=turn(),top=plays()[0],net=nets.some(c=>c.connected);
+ $('seats').replaceChildren(...a.map(p=>{const d=document.createElement('div'),b=document.createElement('b'),n=document.createElement('span'),k=document.createElement('small');d.className='st'+(p.s===t.s?' on':'')+(on(p.s)?'':' off');d.setAttribute('role','listitem');b.style.background=FARBE[p.s];b.textContent=[...p.n][0].toUpperCase();n.textContent=p.s===S.seat?'Du':p.n;k.textContent=p.lock==='jail'?'Gefängnis':p.lock==='klotz'?'Klotz':on(p.s)?p.h+' Karten':'weg';d.append(b,n,k);return d}));
  const key=top?top.k+'-'+top.s:'';if(key!==shownTop||!$('top').firstChild){const nw=shownTop!==''||a.length>1;shownTop=key;if(top){const m=new Image();m.src=src(top.c);m.alt=D[top.c].n;if(nw)m.className='new';$('top').replaceChildren(m)}else{const i=document.createElement('i');i.textContent='Ablage';$('top').replaceChildren(i)}}
  const s=a.filter(p=>p.say).sort((x,y)=>y.say.k-x.say.k)[0],b=document.createElement('b'),e=document.createElement('span');b.textContent=top?`${top.s===S.seat?'Du':top.n}: ${D[top.c].n}`:a.length>1?'Noch keine Karte gelegt':'Du bist noch allein';
- e.textContent=s&&(!top||s.say.k>top.k)?`${s.n} ${s.say.t}`:top?'':a.length>1?'':`Lade die anderen ein. Tischcode: ${code}`;const cap=b.textContent+e.textContent;if($('cap').dataset.t!==cap){$('cap').dataset.t=cap;$('cap').replaceChildren(b,e)}
- $('pn').textContent=S.pile.length?'noch '+S.pile.length:S.disc.length?'wird neu gemischt':'leer';$('pileb').disabled=!S.pile.length&&!S.disc.length;
- const inf=net?'Tisch '+code:'Verbindung weg, ich versuche es weiter';if($('info').textContent!==inf)$('info').textContent=inf;$('out').disabled=!can();$('undo').disabled=!S.prev};
+ e.textContent=s&&(!top||s.say.k>top.k)?`${s.n} ${s.say.t}`:top?(D[top.c].l?'Legendär!':D[top.c].g.replace(/n$/,'')):a.length>1?'':`Lade die anderen ein. Tischcode: ${code}`;const cap=b.textContent+e.textContent;if($('cap').dataset.t!==cap){$('cap').dataset.t=cap;$('cap').replaceChildren(b,e)}
+ $('pn').textContent=S.pile.length?S.pile.length+' zum Ziehen':'wird gemischt';
+ const inf=!net?'Verbindung weg, ich versuche es weiter':S.wait?'Warte auf die getauschten Karten':t.s===S.seat?'Du bist dran!':name(t.s)+' ist dran';if($('info').textContent!==inf)$('info').textContent=inf;$('info').style.cssText=t.s===S.seat?'font-weight:700;color:var(--gold)':'';
+ $('alarm').hidden=!S.must||S.cur!=null;$('at').textContent=S.must?`Legendär! ${S.must}. Dein Verdorbener Apfel muss jetzt raus.`:'';
+ $('jail').hidden=S.lock!=='jail'||S.cur!=null;const jr=mine()&&S.jt!==t.T;$('jr').disabled=!jr;$('jr').textContent=jr?'Würfeln, bei einer 6 bist du frei':'Nächster Wurf in deinem nächsten Zug';knob()};
+const knob=()=>{if(!S)return;const k=S.lock==='klotz'&&mine()&&S.cur==null,c=S.hand[sel],o=$('out');o.disabled=!k&&!can();o.textContent=k&&!REACT.has(K(c))?'Klotz: Würfeln, bei einer 6 ist er weg':can()?(mine()?'Ausspielen':'Dazwischenlegen'):S.wait?'Karten werden getauscht':S.lock==='klotz'?'Ein Klotz blockiert dich':name(turn().s)+' ist dran'};
 
 /* ---- Karten ---- */
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const take=()=>{if(!S.pile.length){if(!S.disc.length)return false;S.pile=mix(S.disc);S.disc=[]}S.hand.push(S.pile.shift());return true};
+const drop=c=>{if(c<100)S.disc.push(c)};
+const fill=()=>{while(S.hand.length<HAND){if(!S.pile.length){if(!S.disc.length)break;const l=S.disc.length>1?S.disc.pop():null;S.pile=mix(S.disc);S.disc=l===null?[]:[l]}S.hand.push(S.pile.shift())}};
+const apple=n=>{const i=id(n);for(const a of [S.pile,S.disc]){const k=a.indexOf(i);if(k>=0){a.splice(k,1);S.hand.push(i);return}}S.hand.push(i+100)};
 let sel=0,pos=0;
-const mark=()=>{sel=Math.max(0,Math.min(sel,S.hand.length-1));const t=S.hand.length?'Wischen zum Blättern, antippen zum Vergrößern':'Tippe auf den Stapel, um eine Karte zu ziehen';if($('hint').textContent!==t)$('hint').textContent=t;$('out').disabled=!can()};
+const hintFor=x=>{if(x===undefined)return'';const i=K(x),n=D[i].n;let t=D[i].h;
+ if(n==='Der Fuchs'){const h=new Date().getHours();t=h>=22||h<6?'Nach 22 Uhr: Du darfst einem Spieler nachschenken, aber offen.':'Vor 22 Uhr: Vermiete dein Getränk für 5 Runden.'}
+ const o=n==='Lasse Reden'?'Hannes aka. Lasse Reden':n==='Hannes aka. Lasse Reden'?'Lasse Reden':'';
+ if(o&&S.hand.some(x=>K(x)===id(o)))t='Combo! Du hast auch die passende zweite Karte auf der Hand.';return t};
+const mark=()=>{sel=Math.max(0,Math.min(sel,S.hand.length-1));const t=hintFor(S.hand[sel])||'Wischen zum Blättern, antippen zum Vergrößern';if($('hint').textContent!==t)$('hint').textContent=t;knob()};
 /* Kartenfächer: pos ist die (gebrochene) Stelle, an der man gerade blättert; jede Karte federt zu ihrem Ziel */
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let els=[],W=0,HH=0,drag=null,raf=0,goal=0,lift=0;
 const size=()=>{const h=$('hand'),a=h.clientWidth,b=h.clientHeight;if(!a||!b)return;W=Math.min(a*.72,b*.88/1.4,360);HH=b;for(const e of els){e.n.style.width=W+'px';e.n.style.height=W*1.4+'px';e.n.style.margin=`${-W*.7}px 0 0 ${-W/2}px`}kick()};
-const target=i=>{const d=i-pos,a=Math.abs(d),n=Math.min(a,1),m=Math.min(Math.max(a-1,0),4.5+Math.max(a-5.5,0)*.15),s=Math.sign(d),up=i===sel?lift:0;
- return{x:Math.max(-1.6,Math.min(1.6,pos-(els.length-1)/2))*W*.09+s*(n*W*.4+m*W*.13),y:-HH*.01+n*W*.1+m*W*.07+m*m*W*.012+up,r:s*(n*8+m*6),s:1-n*.27-m*.03,o:n*.32+Math.min(m,2)*.08,z:200-Math.round(a*20)}};
+const target=i=>{const d=i-pos,a=Math.abs(d),n=Math.min(a,1),m=Math.max(a-1,0),s=Math.sign(d),up=i===sel?lift:0;
+ return{x:(pos-(els.length-1)/2)*W*.09+s*(n*W*.4+m*W*.13),y:-HH*.01+n*W*.1+m*W*.07+m*m*W*.012+up,r:s*(n*8+m*6),s:1-n*.27-m*.03,o:n*.32+Math.min(m,2)*.08,z:200-Math.round(a*20)}};
 const paint=(e)=>{e.n.style.transform=`translate3d(${e.x}px,${e.y}px,0) rotate(${e.r}deg) scale(${e.s})`;e.n.style.setProperty('--d',e.o)};
 const tick=()=>{raf=0;let busy=false;if(!drag){const q=goal-pos;if(Math.abs(q)>.002){pos+=calm.matches?q:q*.2;busy=true}else pos=goal}
  const c=Math.max(0,Math.min(els.length-1,Math.round(pos)));if(c!==sel&&!lift){sel=c;mark()}
@@ -188,27 +216,46 @@ const mid=e=>{const b=$('zw').getBoundingClientRect();return[e.clientX-b.width/2
  z.onpointerup=end;z.onpointercancel=end;
  z.addEventListener('wheel',e=>{e.preventDefault();zset(zs*Math.exp(-e.deltaY*.003),...mid(e),false)},{passive:false})}
 $('zp').onclick=()=>zset(zs*1.5);$('zm').onclick=()=>zset(zs/1.5);$('zx').onclick=()=>$('zoom').close();
+$('si').onclick=()=>{if(S?.cur!=null)zoom(K(S.cur),false)};
 $('hand').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(goal+d,true)}else if(e.key==='Enter'&&S.hand.length){e.preventDefault();zoom(K(S.hand[sel]),true)}};
 
-const render=()=>{if(view!=='play'||!S)return;deal();goal=Math.min(goal,Math.max(0,els.length-1));size();mark();table()};
-const open=()=>{show('play');lift=0;drag=null;pos=goal=sel=Math.max(0,Math.min(sel,S.hand.length-1));render()};
-const play=()=>{if(!can())return;const c=S.hand[sel],k=tickk();S.prev={c,k,i:sel};S.hand.splice(sel,1);S.disc.push(c);S.pl=[...S.pl,{c,k}].slice(-15);push();render()};
-$('out').textContent='Ausspielen';$('out').onclick=()=>play();
-$('pileb').onclick=()=>{if(!take())return;S.prev=null;push();render();go(S.hand.length-1,true)};
-$('undo').onclick=()=>{const p=S.prev;if(!p)return;S.disc.splice(S.disc.lastIndexOf(p.c),1);S.hand.splice(p.i,0,p.c);S.pl=S.pl.filter(x=>x.k!==p.k);S.prev=null;sel=p.i;tickk();push();open()};
+const render=()=>{if(view!=='play'||!S)return;const a=S.cur!=null;$('act').hidden=!a;$('hbox').hidden=a;if(a){if($('act').dataset.k!==String(S.ck))face()}else{$('act').dataset.k='';deal();goal=Math.min(goal,Math.max(0,els.length-1));size();mark()}table()};
+const open=()=>{show('play');lift=0;drag=null;pos=goal=sel=Math.min(sel,Math.max(0,S.hand.length-1));$('act').dataset.k='';render()};
+const lay=i=>{const c=S.hand[i],h=hintFor(c),n=D[K(c)].n;S.prev={hand:[...S.hand],pile:[...S.pile],disc:[...S.disc],lock:S.lock,must:S.must,sp:S.sp};S.hand.splice(i,1);S.cur=c;S.hintx=h;S.ck=tickk();
+ S.pl=[...S.pl,{c:K(c),k:S.ck}].slice(-15);if(!REACT.has(K(c)))S.sp=1;
+ if(n==='Goldener Apfel'){apple('Normaler Apfel');S.hintx='Geblockt! Du bekommst dafür einen Normalen Apfel auf die Hand.'}
+ if(n==='Normaler Apfel'){apple('Verdorbener Apfel');S.hintx='Halbiert! Du bekommst dafür einen Verdorbenen Apfel auf die Hand.'}
+ if(n==='Verdorbener Apfel')S.must='';
+ if(n==='Gefängnis'){S.lock='jail';S.jt=turn().T;S.hintx='Du sitzt fest und darfst nicht trinken. Ab deinem nächsten Zug würfelst du.'}
+ drop(c);push();render()};
+const play=()=>{if(can())lay(sel)};
+const face=()=>{const d=D[K(S.cur)],t=$('tb');$('act').dataset.k=S.ck;$('si').src=src(K(S.cur));$('si').alt=d.n;$('sh').textContent=S.hintx||(d.l?'Legendär! Wer einen Verdorbenen Apfel hat, muss ihn jetzt legen.':'');$('tr').textContent='';clearInterval(timer);$('undo').disabled=false;$('done').disabled=false;
+ t.hidden=!(d.n==='Wäschesack'||d.n==='Siedler von Catan');t.textContent=d.n==='Wäschesack'?'W20 würfeln':'1 Minute starten';
+ t.onclick=d.n==='Wäschesack'?()=>{const x=rnd(20)+1,m=x+(x===1?' Schluck':' Schlücke');$('tr').textContent=m+' zu verteilen';t.hidden=true;$('undo').disabled=true;say(`würfelt ${m} zum Verteilen`)}:()=>{clearInterval(timer);say('baut jetzt ein Kartenhaus');const e=Date.now()+60000,f=()=>{const r=Math.max(0,Math.ceil((e-Date.now())/1000));$('tr').textContent=r?r+' Sekunden':'Zeit ist um!';if(!r)clearInterval(timer)};f();timer=setInterval(f,250)};
+ const wants=d.n==='Malefiz'?'klotz':d.n==='Simon'?'swap':'',o=wants?all().filter(p=>p.s!==S.seat&&on(p.s)):[];
+ $('pk').replaceChildren(...o.map(p=>{const b=document.createElement('button');b.textContent=(wants==='klotz'?'Klotz für ':'Tausch mit ')+p.n;b.onclick=()=>{const i=S.g.slice(0,6)+S.ck;$('pk').replaceChildren();$('undo').disabled=true;
+  if(wants==='klotz'){S.fx=[...S.fx,{i,to:p.s,y:'klotz'}].slice(-6);$('tr').textContent=p.n+' ist blockiert';say(`legt ${p.n} einen Klotz in den Weg`)}
+  else{fill();S.fx=[...S.fx,{i,to:p.s,y:'swap',h:S.hand}].slice(-6);S.keep=S.hand;S.hand=[];S.wait=i+'b';$('tr').textContent='Karten getauscht';push();
+   setTimeout(()=>{if(S&&S.wait===i+'b'){S.fx=S.fx.filter(f=>f.i!==i);S.hand=S.keep;S.wait='';push();render()}},15000)}};return b}))};
+$('done').onclick=()=>{const r=REACT.has(K(S.cur));clearInterval(timer);S.cur=null;S.prev=null;if(!S.wait)fill();if(!r&&mine())pass(S.seat);push();render()};
+$('undo').onclick=()=>{if(!S.prev)return;clearInterval(timer);S.pl=S.pl.filter(p=>p.k!==S.ck);Object.assign(S,S.prev,{prev:null,cur:null});tickk();push();render()};
+$('out').onclick=()=>{if(S.lock==='klotz'&&mine()&&!REACT.has(K(S.hand[sel]))){const x=rnd(6)+1;if(x===6){S.lock='';say('würfelt eine 6, der Klotz ist weg')}else{pass(S.seat);say(`würfelt eine ${x}, der Klotz bleibt`)}render()}else play()};
+$('jr').onclick=()=>{const x=rnd(6)+1;S.jt=turn().T;if(x===6)S.lock='';say(x===6?'würfelt eine 6 und ist frei':`würfelt eine ${x} und bleibt im Gefängnis`);render()};
+$('ay').onclick=()=>{const i=S.hand.findIndex(c=>K(c)===ROTT);if(i<0){S.must='';render()}else lay(i)};
 $('top').onclick=()=>{const t=plays()[0];if(t)zoom(t.c,false)};
-$('all').onclick=()=>{$('dl').replaceChildren(...plays().slice(0,30).map(p=>{const b=document.createElement('button'),m=new Image();m.src=src(p.c);m.alt=D[p.c].n;b.append(m,p.n);b.onclick=()=>zoom(p.c,false);return b}));if(!$('dl').firstChild)$('dl').textContent='Noch leer';show('disc')};
+$('pileb').onclick=()=>{$('dl').replaceChildren(...plays().slice(0,30).map(p=>{const b=document.createElement('button'),m=new Image();m.src=src(p.c);m.alt=D[p.c].n;b.append(m,p.n);b.onclick=()=>zoom(p.c,false);return b}));if(!$('dl').firstChild)$('dl').textContent='Noch leer';show('disc')};
 $('dc').onclick=$('close').onclick=()=>open();
 const link=()=>location.href.split('#')[0]+'#'+code;
 $('menu').onclick=()=>{$('dr').textContent='';$('sr').textContent='';$('quit').textContent='Tisch verlassen';$('mc').textContent=`Tischcode: ${code}`;show('more')};
 $('share').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Holt Kartenspiel',text:'Komm an den Tisch!',url:link()});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(link());$('sr').textContent='Link kopiert'}catch(e){$('sr').textContent=link()}};
+$('next').onclick=()=>{const t=turn(),n=name(t.s);S.cur==null?0:$('done').click();pass(t.s);say(`überspringt ${n}`);open()};
 const dice=n=>{const x=rnd(n)+1;$('dr').textContent=x;say(`würfelt eine ${x} (W${n})`)};$('d6').onclick=()=>dice(6);$('d20').onclick=()=>dice(20);
 $('quit').onclick=()=>{if($('quit').textContent!=='Ja, verlassen'){$('quit').textContent='Ja, verlassen';return}
- send('/p/'+S.seat,JSON.stringify({g:S.g,j:S.j,r:Math.max(S.r+1,Date.now()),q:1,pl:[]}),{retain:true,qos:1});S=null;save();els.forEach(e=>e.n.remove());els=[];shownTop='';setTimeout(hang,400);history.replaceState(null,'',location.pathname);show('start')};
+ if(mine())pass(S.seat);send('/p/'+S.seat,JSON.stringify({g:S.g,j:S.j,r:Math.max(S.r+1,Date.now()),q:1,T:S.T,nx:S.nx,pl:[],fx:[]}),{retain:true,qos:1});S=null;save();els.forEach(e=>e.n.remove());els=[];shownTop='';setTimeout(hang,400);history.replaceState(null,'',location.pathname);show('start')};
 
 /* ---- Platz nehmen ---- */
 const seatup=()=>{const n=num(code);let s=0;while(s<n&&P[s]&&!P[s].q)s++;if(s>=n){for(s=0;s<n&&on(s);s++);if(s>=n)return -1}return s};
-const begin=(s,j)=>{const p=deck(code).filter((_,i)=>i%num(code)===s);S={code,g:S?.g||Array.from({length:12},()=>rnd(36).toString(36)).join(''),n:$('nm').value.trim().slice(0,12),seat:s,j:j||Date.now(),r:1,k:1,hand:p.slice(0,HAND),pile:p.slice(HAND),disc:[],prev:null,pl:[],say:null};delete P[s];push();beat()};
+const begin=(s,j)=>{const p=deck(code).filter((_,i)=>i%num(code)===s);S={code,g:S?.g||Array.from({length:12},()=>rnd(36).toString(36)).join(''),n:$('nm').value.trim().slice(0,12),seat:s,j:j||Date.now(),r:1,k:1,lk:0,hand:p.slice(0,HAND),pile:p.slice(HAND),disc:[],lock:'',cur:null,prev:null,pl:[],fx:[],say:null,done:[],T:0,nx:-1,sp:0,must:'',wait:''};delete P[s];S.lk=clock();S.done=Object.values(P).flatMap(p=>p.fx.map(f=>f.i));push();beat()};
 const move=()=>{const s=seatup();if(s<0)return;S.pl=[];begin(s,S.j);render()};
 const sit=c=>{code=c;history.replaceState(null,'','#'+c);show('wait');$('wt').textContent='Einen Moment.';connect();const t0=Date.now(),f=()=>{if(view!=='wait')return;if(ready&&Date.now()-ready>1300){const s=seatup();if(s<0){hang();show('start');$('ce').textContent='Der Tisch ist voll.';return}sel=0;begin(s);open();return}
  if(Date.now()-t0>10000)$('wt').textContent='Das dauert länger als sonst. Hast du Internet? Ich versuche es weiter.';setTimeout(f,150)};f()};
@@ -219,6 +266,6 @@ $('join').onclick=()=>{const c=$('ci').value.toUpperCase().replace(/\s/g,'');if(
 $('ci').onkeydown=e=>{if(e.key==='Enter')$('join').click()};$('ci').oninput=()=>{$('ce').textContent=''};$('nm').oninput=()=>{$('ne').textContent=''};
 $('wb').onclick=()=>{hang();show('start')};
 $('f1').src=src(id('Der Fuchs'));$('f2').src=src(id('Goldener Apfel'));$('f3').src=src(id('Flo'));
-let h=location.hash.slice(1).toUpperCase();try{$('nm').value=localStorage.getItem('holt-name')||'';const o=JSON.parse(localStorage.getItem(KEY));if(o&&valid(o.code)&&(!h||h===o.code)&&Date.now()-o.r<432e5&&[o.hand,o.pile,o.disc,o.pl].every(Array.isArray))S=o}catch(e){}
-if(S){code=S.code;connect();open()}else{if(valid(h))$('ci').value=h;show('start')}
+let h=location.hash.slice(1).toUpperCase();try{$('nm').value=localStorage.getItem('holt-name')||'';const o=JSON.parse(localStorage.getItem(KEY));if(o&&valid(o.code)&&(!h||h===o.code)&&Date.now()-o.r<432e5&&[o.hand,o.pile,o.disc,o.pl,o.fx,o.done].every(Array.isArray))S=o}catch(e){}
+if(S){code=S.code;if(S.wait){S.hand=S.keep||S.hand;S.wait=''}fill();connect();open()}else{if(valid(h))$('ci').value=h;show('start')}
 }</script></body></html>
