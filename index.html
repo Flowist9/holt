@@ -60,7 +60,7 @@ ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
 </style></head><body><main>
 <section id="start">
 <div class="fan" aria-hidden="true"><img id="f1" alt=""><img id="f2" alt=""><img id="f3" alt=""></div>
-<h1>Holt</h1><p class="soft">Das Trinkspiel mit 58 Karten. Alle sitzen an einem Tisch, jeder hält seine Karten auf dem eigenen Handy.</p>
+<h1>Holt</h1><p class="soft">Das Trinkspiel mit unseren eigenen Karten. Alle sitzen an einem Tisch, jeder hält seine Karten auf dem eigenen Handy.</p>
 <label for="nm">Dein Name</label><input id="nm" maxlength="12" autocomplete="nickname"><p id="ne" aria-live="polite" style="color:var(--gold);margin:6px 0 0"></p>
 <div class="box" id="jb"><h2>Mitspielen</h2><label for="ci">Tischcode</label><input id="ci" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><p id="ce" aria-live="polite" style="color:var(--gold);margin:6px 0 0"></p><button class="go" id="join" style="margin-top:12px">An den Tisch</button></div>
 <div class="box"><h2>Neuer Tisch</h2><label for="cnt">Wie viele spielen höchstens mit?</label><select id="cnt"></select><button id="new" style="margin-top:12px">Tisch eröffnen</button></div>
@@ -84,7 +84,7 @@ ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
 <p id="mc"></p><button class="go" id="share">Einladungslink teilen</button><p id="sr" class="soft" aria-live="polite" style="margin-top:6px"></p>
 <button id="next">Weiter zum nächsten Spieler</button><p class="soft" style="margin-top:6px">Falls jemand weg ist und alle auf ihn warten.</p>
 <div class="box"><p class="res" id="dr" aria-live="polite"></p><div class="two"><button id="d6">W6 würfeln</button><button id="d20">W20 würfeln</button></div></div>
-<div class="box"><h2>So wird gespielt</h2><ol><li>Jeder hat 5 Karten auf der Hand. Reihum spielt jeder eine Karte aus, führt sie aus und zieht nach.</li><li>Schaden sind Schlücke.</li><li>Äpfel, Lasse Reden und Rohrbruch dürfen auch gelegt werden, wenn du nicht dran bist. Nur mit Klotz geht gar keine Karte.</li><li>Bei einer legendären Karte muss jeder Verdorbene Apfel sofort raus.</li><li>Ihr spielt, solange ihr Lust habt. Zum Schluss fassen sich alle an die Nase: Der Letzte ist der Verlierer.</li></ol><p style="margin:0">Jeder darf bei einer Karte Nein sagen. Alles geht auch ohne Alkohol. Nachgeschenkt wird offen, nie heimlich.</p></div>
+<div class="box"><h2>So wird gespielt</h2><ol><li>Jeder hat 5 Karten auf der Hand. Reihum spielt jeder eine Karte aus, führt sie aus und zieht nach.</li><li>Schaden sind Schlücke.</li><li>Äpfel, Lasse Reden und Rohrbruch dürfen auch gelegt werden, wenn du nicht dran bist. Nur mit Klotz geht gar keine Karte.</li><li>Vom Stapel kommen nur Goldene Äpfel. Legst du einen, bekommst du einen Normalen Apfel, danach einen Verdorbenen.</li><li>Bei einer legendären Karte muss jeder Verdorbene Apfel sofort raus.</li><li>Ihr spielt, solange ihr Lust habt. Zum Schluss fassen sich alle an die Nase: Der Letzte ist der Verlierer.</li></ol><p style="margin:0">Jeder darf bei einer Karte Nein sagen. Alles geht auch ohne Alkohol. Nachgeschenkt wird offen, nie heimlich.</p></div>
 <button class="go" id="close">Zurück zum Tisch</button><button id="quit" style="margin-top:10px;background:none">Tisch verlassen</button></section>
 </main>
 <div id="bu" hidden><div id="bc"><span id="bt"></span><b id="bh"></b><p id="bx"></p></div></div>
@@ -119,13 +119,14 @@ const D=[{"n": "Besoffener Flo", "g": "Figuren", "c": 1, "h": "", "l": true, "w"
 const $=i=>document.getElementById(i),A='ABCDEFGHKLMNPRSTUWXY',HAND=5,KEY='holt-live-3',id=n=>D.findIndex(c=>c.n===n),K=c=>c%100;
 const src=i=>BILDER[i],FARBE=['#f0bd4a','#7fc8a9','#e88f7a','#8fb7ea','#d79be0','#c9d36a','#f2a65a','#9adbe0'];
 const REACT=new Set(['Goldener Apfel','Normaler Apfel','Verdorbener Apfel','Lasse Reden','Rohrbruch'].map(id)),ROTT=id('Verdorbener Apfel');
+const KETTE=new Set([id('Normaler Apfel'),ROTT]); /* gibt es nur über die Apfel-Kette, nie vom Stapel */
 let S=null,code='',view='start',timer=0,P={},seen={},nets=[],ready=0,shownTop='';
 const save=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
 const show=v=>{view=v;for(const s of ['start','wait','lobby','play','disc','more'])$(s).hidden=s!==v;scrollTo(0,0)};
 const rnd=n=>{const m=Math.floor(4294967296/n)*n,u=new Uint32Array(1);do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n};
 const deck=c=>{let h=2166136261;for(const x of c){h^=x.charCodeAt(0);h=Math.imul(h,16777619)}
  const r=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const a=D.flatMap((c,i)=>Array(c.c).fill(i));for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const a=D.flatMap((c,i)=>Array(KETTE.has(i)?0:c.c).fill(i));for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const num=c=>+c[4],valid=c=>/^[A-Z]{4}[2-8]$/.test(c)&&[...c.slice(0,4)].every(x=>A.includes(x));
 
 /* ---- Verbindung: jeder Spieler veröffentlicht nur seinen eigenen Stand (gespeichert beim Vermittler) ---- */
@@ -205,7 +206,7 @@ let offen=false,halt=0,ht=0,zuletzt='',gemeldet='';
 /* W20: ein echter Zwanzigflächner, gezeichnet auf einer Leinwand; gegenüberliegende Seiten ergeben 21 */
 const W20=(()=>{const q=(1+Math.sqrt(5))/2,l=Math.hypot(1,q),V=[];for(const a of[-1,1])for(const b of[-q,q])V.push([0,a,b],[a,b,0],[b,0,a]);const P=V.map(v=>v.map(x=>x/l)),F=[],di=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),k=2/l+.01;
  for(let a=0;a<12;a++)for(let b=a+1;b<12;b++)for(let c=b+1;c<12;c++)if(di(P[a],P[b])<k&&di(P[b],P[c])<k&&di(P[a],P[c])<k){const m=[0,1,2].map(i=>(P[a][i]+P[b][i]+P[c][i])/3),u=P[b].map((x,i)=>x-P[a][i]),w=P[c].map((x,i)=>x-P[a][i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];F.push({v:n[0]*m[0]+n[1]*m[1]+n[2]*m[2]>0?[a,b,c]:[b,a,c],m})}
- const Z=[20,8,14,2,12,18,5,16,10,4];let i=0;for(const f of F)if(!f.z){f.z=Z[i++];F.find(g=>g!==f&&Math.hypot(g.m[0]+f.m[0],g.m[1]+f.m[1],g.m[2]+f.m[2])<.01).z=21-f.z}return{P,F}})();
+ const Z=[20,8,14,2,12,18,5,6,10,4];let i=0;for(const f of F)if(!f.z){f.z=Z[i++];F.find(g=>g!==f&&Math.hypot(g.m[0]+f.m[0],g.m[1]+f.m[1],g.m[2]+f.m[2])<.01).z=21-f.z}return{P,F}})();
 const mal=(A,B)=>A.map(z=>[0,1,2].map(j=>z[0]*B[0][j]+z[1]*B[1][j]+z[2]*B[2][j])),dreh=([x,y,z],w)=>{const c=Math.cos(w),s=Math.sin(w),d=1-c;return[[c+x*x*d,x*y*d-z*s,x*z*d+y*s],[y*x*d+z*s,c+y*y*d,y*z*d-x*s],[z*x*d-y*s,z*y*d+x*s,c+z*z*d]]},eins=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
 const wurf=(zahl,titel,unter,halten=1900)=>new Promise(fertig=>{const el=$('wu'),cv=$('wc'),x=cv.getContext('2d'),G=400,dp=Math.min(2,devicePixelRatio||1);cv.width=cv.height=G*dp;el.className='';el.hidden=false;$('wt2').textContent=titel;$('wn').textContent=zahl;$('wx').textContent=unter;
  const f=W20.F.find(g=>g.z===zahl),n=eins(f.m),o=W20.P[f.v[2]],up=eins(o.map((q,i)=>q-f.m[i])),re=[up[1]*n[2]-up[2]*n[1],up[2]*n[0]-up[0]*n[2],up[0]*n[1]-up[1]*n[0]],ZIEL=[re,up,n]; /* Zeilen: rechts, oben, zum Betrachter */
@@ -304,9 +305,9 @@ const knob=()=>{if(!S)return;const k=isK()&&mine()&&S.cur==null,c=S.hand[sel],o=
 
 /* ---- Karten ---- */
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const drop=c=>{if(c<100)S.disc.push(c)};
+const drop=c=>{if(c<100&&!KETTE.has(c))S.disc.push(c)};
 const fill=()=>{while(S.hand.length<HAND){if(!S.pile.length){if(!S.disc.length)break;const l=S.disc.length>1?S.disc.pop():null;S.pile=mix(S.disc);S.disc=l===null?[]:[l]}S.hand.push(S.pile.shift())}};
-const apple=n=>{const i=id(n);for(const a of [S.pile,S.disc]){const k=a.indexOf(i);if(k>=0){a.splice(k,1);S.hand.push(i);return}}S.hand.push(i+100)};
+const apple=n=>S.hand.push(id(n)+100); /* ab 100: verschwindet nach dem Spielen */
 let sel=0,pos=0;
 const combo=x=>{const n=D[K(x)].n,has=m=>S.hand.some(c=>K(c)===id(m)),p=plays()[0];
  if(n==='Hannes aka. Lasse Reden'&&has('Lasse Reden'))return{me:'Combo mit Lasse Reden! Alle anderen holen sich einen Kurzen.',all:`Combo! ${S.n} spielt Hannes und hat Lasse Reden auf der Hand: Alle anderen holen sich einen Kurzen.`};
@@ -427,7 +428,7 @@ let bw=0,bs='';const bot=()=>{if(!S?.ueb){clearInterval(bt);return}
  const fertig=()=>{p.h=HAND;p.T=t.T+1;p.nx=nextOf(p.s);p.ak=0;after()};
  if(bs===t.T+'b'){fertig();return}
  if(p.lock==='klotz'){const x=rnd(6)+1;if(x===6)p.lock='';p.say={t:x===6?'würfelt eine 6, der Klotz ist weg':`würfelt eine ${x}, der Klotz bleibt`,k:clock()+1};if(x!==6)fertig();else{bw=now+1200;after()}return}
- const h=BH[p.s];let i=h.findIndex(c=>!REACT.has(c)&&D[c].n!=='Simon'&&D[c].n!=='Gefängnis');if(i<0)i=0;const c=h.splice(i,1)[0];h.push(c);
+ const h=BH[p.s];let i=h.findIndex(c=>!REACT.has(K(c))&&D[K(c)].n!=='Simon'&&D[K(c)].n!=='Gefängnis');if(i<0)i=0;const roh=h.splice(i,1)[0],c=K(roh);if(roh<100)h.push(c);
  {const an=all().filter(q=>q.s!==p.s),w=(WIRK[D[c].n]||[])[0],x={c,k:clock()+1};if(w==='ziel')x.z=D[c].n==='Der Urlaubseinkauf'?nextOf(p.s):D[c].n==='Malefiz'?S.seat:an[rnd(an.length)].s;p.pl=[...p.pl,x].slice(-15);p.ak=REACT.has(c)?0:x.k;if(D[c].n==='Wäschesack'){const d=rnd(20)+1;p.say={t:`würfelt ${schl(d)} zum Verteilen`,k:x.k+1,d}}}p.h=HAND-1;if(D[c].n==='Malefiz'){p.fx=[...p.fx,{i:'b'+now,to:S.seat,y:'klotz',h:[]}].slice(-6);p.say={t:`legt ${S.n} einen Klotz in den Weg`,k:clock()+1}}
  bs=t.T+'b';bw=now+4500;after()};
 $('ueb').onclick=()=>uebung();$('auf').onclick=()=>{offen=false;halt=0;render()};$('zl').onclick=()=>{if(!can())return;const v=$('zi').getBoundingClientRect();$('zoom').close();play();los=v};{const auf=holen;$('hand').addEventListener('click',e=>{if(klein())auf(els.findIndex(q=>q.n===e.target.closest('.kc')))});$('hand').addEventListener('keydown',e=>{if(klein()){e.stopImmediatePropagation();if(e.key==='Enter'||e.key===' '){e.preventDefault();auf(sel)}}},true)}
@@ -438,6 +439,6 @@ $('join').onclick=()=>{const c=$('ci').value.toUpperCase().replace(/\s/g,'');if(
 $('ci').onkeydown=e=>{if(e.key==='Enter')$('join').click()};$('ci').oninput=()=>{$('ce').textContent=''};$('nm').oninput=()=>{$('ne').textContent=''};
 $('wb').onclick=()=>{hang();show('start')};
 $('f1').src=src(id('Der Fuchs'));$('f2').src=src(id('Goldener Apfel'));$('f3').src=src(id('Flo'));
-let h=location.hash.slice(1).toUpperCase();try{$('nm').value=localStorage.getItem('holt-name')||'';const o=JSON.parse(localStorage.getItem(KEY));if(o&&valid(o.code)&&(!h||h===o.code)&&Date.now()-o.r<432e5&&!o.ueb&&[o.hand,o.pile,o.disc,o.pl,o.fx,o.done].every(Array.isArray))S=o}catch(e){}
+let h=location.hash.slice(1).toUpperCase();try{$('nm').value=localStorage.getItem('holt-name')||'';const o=JSON.parse(localStorage.getItem(KEY));if(o&&valid(o.code)&&(!h||h===o.code)&&Date.now()-o.r<432e5&&!o.ueb&&[o.hand,o.pile,o.disc,o.pl,o.fx,o.done].every(Array.isArray)){S=o;for(const k of['pile','disc'])S[k]=S[k].filter(c=>!KETTE.has(K(c)))}}catch(e){}
 if(S){code=S.code;if(S.wait){S.hand=S.keep||S.hand;S.wait=''}fill();connect();open()}else{if(valid(h))$('ci').value=h;show('start')}
 }</script></body></html>
