@@ -49,6 +49,7 @@ ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
 <label for="nm">Dein Name</label><input id="nm" maxlength="12" autocomplete="nickname"><p id="ne" aria-live="polite" style="color:var(--gold);margin:6px 0 0"></p>
 <div class="box" id="jb"><h2>Mitspielen</h2><label for="ci">Tischcode</label><input id="ci" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><p id="ce" aria-live="polite" style="color:var(--gold);margin:6px 0 0"></p><button class="go" id="join" style="margin-top:12px">An den Tisch</button></div>
 <div class="box"><h2>Neuer Tisch</h2><label for="cnt">Wie viele spielen höchstens mit?</label><select id="cnt"></select><button id="new" style="margin-top:12px">Tisch eröffnen</button></div>
+<div class="box"><h2>Allein ausprobieren</h2><p class="soft">Eine Übungsrunde mit zwei Bots, um alles kennenzulernen.</p><button id="ueb">Übungsrunde starten</button></div>
 </section>
 <section id="wait" hidden><h2>Verbinde mit dem Tisch</h2><p id="wt" aria-live="polite">Einen Moment.</p><button id="wb">Abbrechen</button></section>
 <section id="lobby" hidden><div class="felt"><div class="seats" id="ls" role="list" aria-label="Sitzordnung"></div><div id="lm"><span>Tischcode</span><b id="lc"></b></div></div>
@@ -145,7 +146,7 @@ const ring=()=>{const a=cfg().a;return[...a,...[0,1,2,3,4,5,6,7].filter(s=>!a.in
 const all=()=>{const o=ring();return raw().sort((x,y)=>o.indexOf(x.s)-o.indexOf(y.s))};
 const nextOf=s=>{const o=ring(),h=raw().map(p=>p.s),i=o.indexOf(s);for(let k=1;k<=8;k++)if(h.includes(o[(i+k)%8]))return o[(i+k)%8];return S.seat};
 const gm=()=>{const a=raw();return(a.find(p=>p.gm&&on(p.s))||a.find(p=>on(p.s))).s};
-const on=s=>s===S?.seat||Date.now()-(seen[s]||0)<25000;
+const on=s=>s===S?.seat||!!S?.ueb||Date.now()-(seen[s]||0)<25000;
 const name=s=>s===S.seat?S.n:P[s]&&!P[s].q?P[s].n:'Jemand';
 const turn=()=>{const a=all();let b=null;for(const p of a)if(p.nx>=0&&(!b||p.T>b.T))b=p;const T=b?b.T:0;let s=b?b.nx:a[0].s;if(!a.some(p=>p.s===s))s=nextOf(s);return{T,s}};
 const clock=()=>Math.max(S.k,...all().flatMap(p=>[...p.pl.map(x=>x.k),p.say?p.say.k:0]));
@@ -168,7 +169,7 @@ const sitz=(el,a,cur)=>{const m=a.findIndex(p=>p.s===S.seat);el.replaceChildren(
  d.className='st'+(p.s===cur?' on':'')+(on(p.s)?'':' off');d.setAttribute('role','listitem');d.dataset.s=p.s;d.style.left=`calc(50% + (50% - 36px)*${Math.cos(w).toFixed(3)})`;d.style.top=`${(122+Math.sin(w)*95).toFixed(1)}px`;b.style.background=FARBE[p.s];b.textContent=[...p.n][0].toUpperCase();n.textContent=p.s===S.seat?'Du':p.n;
  if(cur===undefined)c.textContent=i+1+'.';else{c.textContent=p.h;c.setAttribute('aria-label',p.h+' Karten')}b.append(c);
  k.textContent=!on(p.s)?'weg':p.lock==='jail'?'Gefängnis':p.lock==='klotz'?'Klotz':p.lock==='both'?'Klotz + Haft':'';d.append(b,n);if(k.textContent)d.append(k);return d}))};
-const lobby=()=>{const a=all(),g=gm(),me=g===S.seat,net=nets.some(c=>c.connected);sitz($('ls'),a);$('lc').textContent=code;
+const lobby=()=>{const a=all(),g=gm(),me=g===S.seat,net=!!S.ueb||nets.some(c=>c.connected);sitz($('ls'),a);$('lc').textContent=S.ueb?'Übung':code;$('lm').firstChild.textContent=S.ueb?'Mit zwei Bots':'Tischcode';$('lshare').hidden=!!S.ueb;
  $('lw').textContent=!net?'Verbindung weg, ich versuche es weiter.':me?(a.length<2?'Lade die anderen ein. Sobald sie da sind, legst du die Reihenfolge fest.':'Du bist Gamemaster: Verschiebe die Spieler mit den Pfeilen. Wer oben steht, fängt an.'):`${name(g)} ist Gamemaster, legt die Reihenfolge fest und startet das Spiel.`;
  $('lo').replaceChildren(...a.map((p,i)=>{const l=document.createElement('li'),n=document.createElement('span');n.textContent=`${i+1}. ${p.n}${p.s===S.seat?' (du)':''}`;l.append(n);if(me)for(const[z,d,w]of[['↑',-1,'nach vorne'],['↓',1,'nach hinten']]){const b=document.createElement('button');b.textContent=z;b.setAttribute('aria-label',`${p.n} ${w}`);b.disabled=!a[i+d];b.onclick=()=>{const o=a.map(q=>q.s);[o[i],o[i+d]]=[o[i+d],o[i]];setz(o,false)};l.append(b)}return l}));
  $('lgo').hidden=!me;$('lgo').disabled=a.length<2};
@@ -189,7 +190,7 @@ const aufnehmen=()=>{const neu=els.filter(e=>e.neu);if(!neu.length)return;neu.fo
  if(!q)$('pileb').querySelector('i').animate([{transform:'none'},{transform:'translateY(3px) scale(.96)'},{transform:'none'}],{duration:260})};
 /* andere nehmen auf: kleine Rückseite wandert vom Stapel zu ihrem Platz */
 const mitnehmen=a=>{for(const p of a){const alt=anz[p.s];anz[p.s]=p.h;if(p.s===S.seat||alt===undefined||p.h<=alt||alt===0||calm.matches||document.hidden)continue;const b=$('seats').querySelector(`[data-s="${p.s}"] b`);if(!b)continue;const z=b.getBoundingClientRect(),v=$('pileb').querySelector('i').getBoundingClientRect();flug('',48,67,v,{x:z.x+z.width/2,y:z.y+z.height/2},{ms:620})}};
-const table=()=>{if(view!=='play'||!S)return;const a=all(),t=turn(),top=plays()[0],net=nets.some(c=>c.connected);
+const table=()=>{if(view!=='play'||!S)return;const a=all(),t=turn(),top=plays()[0],net=!!S.ueb||nets.some(c=>c.connected);
  sitz($('seats'),a,t.s);mitnehmen(a);
  const key=top?top.k+'-'+top.s:'';if(key!==shownTop||!$('top').firstChild){const nw=shownTop!==''||a.length>1;shownTop=key;if(top){const m=new Image();m.src=src(top.c);m.alt=D[top.c].n;if(nw)m.className='new';$('top').replaceChildren(m)}else{const i=document.createElement('i');i.textContent='Ablage';$('top').replaceChildren(i)}}
  const s=a.filter(p=>p.say).sort((x,y)=>y.say.k-x.say.k)[0],b=document.createElement('b'),e=document.createElement('span');const cb=s&&s.say.c&&top&&s.say.k>top.k;$('cb').hidden=!cb||S.cur!=null;if(cb&&$('cb').textContent!==s.say.t)$('cb').textContent=s.say.t;b.textContent=top?`${top.s===S.seat?'Du':top.n}: ${D[top.c].n}`:a.length>1?'Noch keine Karte gelegt':'Du bist noch allein';
@@ -293,12 +294,12 @@ $('top').onclick=()=>{const t=plays()[0];if(t)zoom(t.c,false)};
 $('pileb').onclick=()=>{$('dl').replaceChildren(...plays().slice(0,30).map(p=>{const b=document.createElement('button'),m=new Image();m.src=src(p.c);m.alt=D[p.c].n;b.append(m,p.n);b.onclick=()=>zoom(p.c,false);return b}));if(!$('dl').firstChild)$('dl').textContent='Noch leer';show('disc')};
 $('dc').onclick=$('close').onclick=()=>open();
 const link=()=>location.href.split('#')[0]+'#'+code;
-$('menu').onclick=()=>{$('dr').textContent='';$('sr').textContent='';$('quit').textContent='Tisch verlassen';$('mc').textContent=`Tischcode: ${code}`;show('more')};
+$('menu').onclick=()=>{$('dr').textContent='';$('sr').textContent='';$('quit').textContent='Tisch verlassen';$('mc').textContent=S.ueb?'Übungsrunde mit zwei Bots':`Tischcode: ${code}`;$('share').hidden=!!S.ueb;show('more')};
 const teile=async e=>{try{if(navigator.share){await navigator.share({title:'Holt Kartenspiel',text:'Komm an den Tisch!',url:link()});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(link());e.textContent='Link kopiert'}catch(e){e.textContent=link()}};$('share').onclick=()=>teile($('sr'));$('lshare').onclick=()=>teile($('lr'));$('lgo').onclick=()=>setz(all().map(p=>p.s),true);
 $('next').onclick=()=>{const t=turn(),n=name(t.s);S.cur==null?0:$('done').click();pass(t.s);say(`überspringt ${n}`);open()};
 const dice=n=>{const x=rnd(n)+1;$('dr').textContent=x;say(`würfelt eine ${x} (W${n})`)};$('d6').onclick=()=>dice(6);$('d20').onclick=()=>dice(20);
 for(const q of ['quit','lq'])$(q).onclick=()=>{if($(q).textContent!=='Ja, verlassen'){$(q).textContent='Ja, verlassen';return}$('lq').textContent='Tisch verlassen';
- if(mine())pass(S.seat);send('/p/'+S.seat,JSON.stringify({g:S.g,j:S.j,r:Math.max(S.r+1,Date.now()),q:1,T:S.T,nx:S.nx,pl:[],fx:[]}),{retain:true,qos:1});S=null;save();els.forEach(e=>e.n.remove());els=[];shownTop='';anz={};setTimeout(hang,400);history.replaceState(null,'',location.pathname);show('start')};
+ if(mine())pass(S.seat);send('/p/'+S.seat,JSON.stringify({g:S.g,j:S.j,r:Math.max(S.r+1,Date.now()),q:1,T:S.T,nx:S.nx,pl:[],fx:[]}),{retain:true,qos:1});S=null;save();els.forEach(e=>e.n.remove());els=[];shownTop='';anz={};clearInterval(bt);P={};setTimeout(hang,400);history.replaceState(null,'',location.pathname);show('start')};
 
 /* ---- Platz nehmen ---- */
 const seatup=()=>{const n=num(code);let s=0;while(s<n&&P[s]&&!P[s].q)s++;if(s>=n){for(s=0;s<n&&on(s);s++);if(s>=n)return -1}return s};
@@ -307,12 +308,27 @@ const move=()=>{const s=seatup();if(s<0)return;S.pl=[];begin(s,S.j);render()};
 let host=false;const sit=(c,h=false)=>{code=c;host=h;history.replaceState(null,'','#'+c);show('wait');$('wt').textContent='Einen Moment.';connect();const t0=Date.now(),f=()=>{if(view!=='wait')return;if(ready&&Date.now()-ready>1300){const s=seatup();if(s<0){hang();show('start');$('ce').textContent='Der Tisch ist voll.';return}sel=0;begin(s);open();return}
  if(Date.now()-t0>10000)$('wt').textContent='Der Spielserver antwortet nicht. Manche WLANs sperren ihn: Schalte das WLAN kurz aus und nimm mobile Daten. Ich versuche es weiter.';setTimeout(f,150)};f()};
 const named=()=>{const n=$('nm').value.trim();$('ne').textContent=n?'':'Trag zuerst deinen Namen ein.';if(!n){$('nm').focus();return false}try{localStorage.setItem('holt-name',n)}catch(e){}return true};
+/* ---- Übungsrunde: zwei Bots spielen auf diesem Gerät mit, nichts geht über das Internet ---- */
+let bt=0;const BN=['Bot Rudi','Bot Uschi'],BH={};
+const uebung=()=>{hang();P={};seen={};S=null;code='UEBT3';host=true;sel=0;const dk=mix(deck(code)),teil=s=>dk.filter((_,i)=>i%3===s);begin(0);S.ueb=1;S.hand=teil(0).slice(0,HAND);S.pile=teil(0).slice(HAND);if(!S.n)S.n='Du';save();
+ for(const s of [1,2]){BH[s]=teil(s);P[s]={s,r:1,g:'bot'+s,j:Date.now()+s,q:false,n:BN[s-1],h:HAND,lock:'',T:0,nx:-1,gm:false,o:null,pl:[],say:null,fx:[]}}clearInterval(bt);bt=setInterval(bot,250);open()};
+let bw=0,bs='';const bot=()=>{if(!S?.ueb){clearInterval(bt);return}
+ for(const f of S.fx)for(const p of [P[1],P[2]])if(p&&f.to===p.s&&!p['f'+f.i]){p['f'+f.i]=1;if(f.y==='klotz')p.lock='klotz';if(f.y==='swap'){p.fx=[...p.fx,{i:f.i+'b',to:S.seat,y:'back',h:BH[p.s].splice(0,HAND)}].slice(-6);BH[p.s].unshift(...f.h);after()}}
+ if(!cfg().go)return;const t=turn(),p=P[t.s],now=Date.now();if(!p||t.s===S.seat){bs='';return}
+ if(bs!==t.T+'a'&&bs!==t.T+'b'){bs=t.T+'a';bw=now+1700;return}if(now<bw)return;
+ const fertig=()=>{p.h=HAND;p.T=t.T+1;p.nx=nextOf(p.s);after()};
+ if(bs===t.T+'b'){fertig();return}
+ if(p.lock==='klotz'){const x=rnd(6)+1;if(x===6)p.lock='';p.say={t:x===6?'würfelt eine 6, der Klotz ist weg':`würfelt eine ${x}, der Klotz bleibt`,k:clock()+1};if(x!==6)fertig();else{bw=now+1200;after()}return}
+ const h=BH[p.s];let i=h.findIndex(c=>!REACT.has(c)&&D[c].n!=='Simon'&&D[c].n!=='Gefängnis');if(i<0)i=0;const c=h.splice(i,1)[0];h.push(c);
+ p.pl=[...p.pl,{c,k:clock()+1}].slice(-15);p.h=HAND-1;if(D[c].n==='Malefiz'){p.fx=[...p.fx,{i:'b'+now,to:S.seat,y:'klotz',h:[]}].slice(-6);p.say={t:`legt ${S.n} einen Klotz in den Weg`,k:clock()+1}}
+ bs=t.T+'b';bw=now+1900;after()};
+$('ueb').onclick=()=>uebung();
 for(let i=2;i<=8;i++)$('cnt').append(new Option(i+' Spieler',i,i===5,i===5));
 $('new').onclick=()=>{if(named())sit(Array.from({length:4},()=>A[rnd(A.length)]).join('')+$('cnt').value,true)};
 $('join').onclick=()=>{const c=$('ci').value.toUpperCase().replace(/\s/g,'');if(!valid(c)){$('ce').textContent='Der Code hat 4 Buchstaben und eine Zahl von 2 bis 8.';return}if(named())sit(c)};
 $('ci').onkeydown=e=>{if(e.key==='Enter')$('join').click()};$('ci').oninput=()=>{$('ce').textContent=''};$('nm').oninput=()=>{$('ne').textContent=''};
 $('wb').onclick=()=>{hang();show('start')};
 $('f1').src=src(id('Der Fuchs'));$('f2').src=src(id('Goldener Apfel'));$('f3').src=src(id('Flo'));
-let h=location.hash.slice(1).toUpperCase();try{$('nm').value=localStorage.getItem('holt-name')||'';const o=JSON.parse(localStorage.getItem(KEY));if(o&&valid(o.code)&&(!h||h===o.code)&&Date.now()-o.r<432e5&&[o.hand,o.pile,o.disc,o.pl,o.fx,o.done].every(Array.isArray))S=o}catch(e){}
+let h=location.hash.slice(1).toUpperCase();try{$('nm').value=localStorage.getItem('holt-name')||'';const o=JSON.parse(localStorage.getItem(KEY));if(o&&valid(o.code)&&(!h||h===o.code)&&Date.now()-o.r<432e5&&!o.ueb&&[o.hand,o.pile,o.disc,o.pl,o.fx,o.done].every(Array.isArray))S=o}catch(e){}
 if(S){code=S.code;if(S.wait){S.hand=S.keep||S.hand;S.wait=''}fill();connect();open()}else{if(valid(h))$('ci').value=h;show('start')}
 }</script></body></html>
